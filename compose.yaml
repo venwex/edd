@@ -21,7 +21,9 @@ services:
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     restart: unless-stopped
-    networks: [internal]
+    networks: [internal, web]
 networks:
+  web:
+    driver: bridge
   internal:
     internal: true
